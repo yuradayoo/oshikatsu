@@ -1,0 +1,84 @@
+<div class="mypage-container">
+  <h1 class="main-title">マイページ 🎀</h1>
+
+  <% if @support_logs.any? %>
+    <% @support_logs.each do |log| %>
+      <div class="support-log-card">
+<p>
+  <strong>
+    <%= log.date.present? ? log.date.strftime("%Y年%m月%d日") : "日付未設定" %>
+  </strong>
+  ｜ <%= log.oshi_name %>
+</p>
+        <p><%= log.content %></p>
+        <div class="edit-button-wrap">
+          <%= link_to "編集する", edit_support_log_path(log), class: "btn-edit" %>
+        </div>
+      </div>
+    <% end %>
+  <% else %>
+    <p class="no-log-text">まだ応援ログがありません 💌</p>
+  <% end %>
+
+<h2 class="section-title">新しい応援ログを書く</h2>
+
+<% if @new_support_log.errors.any? %>
+  <div class="error-messages">
+    <h4>エラーがあります：</h4>
+    <ul>
+      <% @new_support_log.errors.full_messages.each do |msg| %>
+        <li><%= msg %></li>
+      <% end %>
+    </ul>
+  </div>
+<% end %>
+
+<%= form_with model: @new_support_log, url: support_logs_path, method: :post, local: true do |f| %>
+  <div class="form-group">
+  <%= f.label :date, "日付" %>
+  <%= f.date_field :date, class: "form-input" %>
+  </div>
+
+  <div class="form-group">
+    <%= f.label :oshi_name, "推しの名前" %>
+    <%= f.text_field :oshi_name, class: "form-input" %>
+  </div>
+
+<div class="form-group">
+    <%= f.label :group_id, "グループ名\n" %>
+    <%= f.collection_select :group_id, Group.all, :id, :name, prompt: "選択してください", class: "form-input" %>
+  </div>
+
+  <div class="form-group">
+    <%= f.label :title, "題名" %>
+    <%= f.text_field :title, class: "form-input" %>
+  </div>
+
+  <div class="form-group">
+    <%= f.label :content, "内容" %>
+    <%= f.text_area :content, class: "form-input" %>
+  </div>
+
+  <%= f.submit "投稿する", class: "submit-btn" %>
+<% end %>
+
+
+<% @support_logs.each do |log| %>
+  <div class="support-log-card">
+    <p><strong><%= log.title %></strong></p>
+    <p><%= log.content %></p>
+    <p>🧑 投稿者：<%= log.user.name %></p>
+    <p>📅 投稿日：<%= log.created_at.strftime("%Y年%m月%d日") %></p>
+<p>🎤 推し：<%= log.oshi_name %>（<%= log.group.name %>）</p>
+    <p>💖 いいね：<%= log.likes.count %></p>
+
+    <div class="comments">
+      <h4>💬 コメント</h4>
+      <% log.comments.each do |comment| %>
+        <p><strong><%= comment.user.name %>：</strong><%= comment.body %></p>
+      <% end %>
+    </div>
+  </div>
+<% end %>
+
+</div>

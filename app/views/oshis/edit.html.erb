@@ -1,0 +1,24 @@
+<% content_for :title, "Editing oshi" %>
+
+<h1>Editing oshi</h1>
+
+<%= render "form", oshi: @oshi %>
+
+<br>
+
+<div>
+  <%= link_to "Show this oshi", @oshi %> |
+  <%= link_to "Back to oshis", oshis_path %>
+</div>
+
+<style>
+body{
+  text-align:center;
+}
+ h1{
+  background-color:rgb(186, 171, 255);
+  color:white;
+  text-align:center;
+}
+
+</style>

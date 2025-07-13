@@ -1,0 +1,37 @@
+<div id="<%= dom_id oshi %>">
+
+<h1>Registration details</h1>
+
+  <p>
+    <strong>No.</strong>
+    <%= oshi.id %>
+  </p>
+
+  <p>
+    <strong>Name:</strong>
+    <%= oshi.name %>
+  </p>
+
+  <p>
+    <strong>Group:</strong>
+    <%= oshi.group&.name||"no setting" %>
+  </p>
+
+  <p>
+    <strong>Description:</strong>
+	<%=oshi.description%>
+  </p>
+
+</div>
+
+<style>
+body{
+  text-align:center;
+}
+ h1{
+  background-color:rgb(186, 171, 255);
+  color:white;
+  text-align:center;
+}
+
+</style>

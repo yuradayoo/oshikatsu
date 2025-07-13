@@ -1,0 +1,67 @@
+<%= form_with(model: oshi) do |form| %>
+  <% if oshi.errors.any? %>
+    <div style="color: red">
+      <h2><%= pluralize(oshi.errors.count, "error") %> prohibited this oshi from being saved:</h2>
+
+      <ul>
+        <% oshi.errors.each do |error| %>
+          <li><%= error.full_message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+
+  <div>
+    <%= form.label :group_id, "Group" %>
+    <%= form.collection_select :group_id, @groups, :id, :name,
+      { prompt: "Select Group" } %>
+
+  </div>
+
+   <div>
+    <%= form.label :name, "Name" %>
+    <%= form.text_field :name %>
+
+  </div>
+    <div>
+  <%= form.label :description, "Description" %><br>
+  <%= form.text_area :description, rows: 5, cols: 40 %>
+   </div>  
+
+  <div>
+    <%= form.submit %>
+  </div>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const groupSelect = document.querySelector("[name='oshi[group_id]']");
+      const nameSelect = document.querySelector("[name='oshi[name]']");
+
+
+      groupSelect.addEventListener("change", () => {
+        const groupId = groupSelect.value;
+
+        if (!groupId) {
+          nameSelect.innerHTML = '<option value="">Select Member</option>';
+          return;
+        }
+
+        fetch(`/groups/${groupId}/oshis`)
+          .then(response => response.json())
+          .then(data => {
+            nameSelect.innerHTML = '<option value="">Select Member</option>';
+            data.forEach(oshi => {
+              const option = document.createElement("option");
+              option.value = oshi.name;
+              option.textContent = oshi.name;
+              nameSelect.appendChild(option);
+            });
+          })
+          .catch(error => {
+            console.error("Error fetching oshis:", error);
+          });
+      });
+    });
+  </script>
+<% end %>

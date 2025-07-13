@@ -1,0 +1,72 @@
+<p style="color: green"><%= notice %></p>
+
+<% content_for :title, "Groups" %>
+
+<h1>Groups</h1>
+
+<div id="groups">
+  <% if current_user&.admin? %>
+<%= link_to "Register new group", new_group_path %>
+<% end %>
+
+  <table border="1" cellpadding="5" cellspacing="0">
+  <thead>
+    <tr>
+      <th >No.</th>
+      <th >Group Name</th>
+      <th >Show</th>
+    </tr>
+  </thead>
+  <tbody>
+    <% @groups.each_with_index do |group, index| %>
+      <tr>
+        <td><%= index + 1%></td>
+        <td><%= group.name || "No Group" %></td>
+        <td><%= link_to "Here", group_path(group) %></td>
+      </tr>
+    <% end %>
+  </tbody>
+</table>
+</div>
+
+
+
+
+<style>
+body{
+
+}
+
+h1{
+  text-align:center;
+  text-decoration:underline 5px;
+  text-decoration-color:rgb(192, 255, 248);
+  font-family: Georgia, serif;
+}
+
+table{
+  border-collapse: collapse;
+  width: 80%;
+  text-align:center;
+  margin:0 auto;
+}
+
+th{
+  border: 1px solid lightgrey;
+  background-color:rgb(204, 193, 255);
+  color:white;
+  height: 40px;
+  font-weight: bold;
+  font-size:130%;
+  font-family: Georgia, serif;
+}
+td{
+
+   border: 1px solid lightgrey;
+   font-family: serif;
+}
+tr:nth-child(even){
+   background-color:rgb(252, 233, 255);;
+}
+</style>
+

@@ -1,0 +1,12 @@
+<p style="color: green"><%= notice %></p>
+
+<%= render @oshi %>
+
+<div>
+  <% if current_user&.admin? %>
+  <%= link_to "Edit this oshi", edit_oshi_path(@oshi) %> |
+  <%= link_to "Back to oshis", oshis_path %>
+
+  <%= button_to "Destroy this oshi", @oshi, method: :delete %>
+  <% end%>
+</div>

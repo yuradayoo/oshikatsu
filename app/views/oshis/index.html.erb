@@ -1,0 +1,85 @@
+<p style="color: green"><%= notice %></p>
+
+<% content_for :title, "Oshis" %>
+
+<%= form_with url: oshis_path, method: :get, local: true do |form| %>
+  <div>
+    <%= form.label :query, "グループ名または推しの名前で検索" %>
+    <%= form.text_field :query, value: params[:query] %>
+    <%= form.submit "検索" %>
+  </div>
+<% end %>
+
+<% if @search_mode %>
+  <h1> Result of Search(<%= @oshis.count %>hits)</h1>
+<% else %>
+  <h1>All Registered Fave</h1>
+<% end %>
+
+<% if current_user&.admin? %>
+<%= link_to "Register new fave", new_oshi_path %>
+<% end %>
+
+<div id="oshis">
+  <table border="1" cellpadding="5" cellspacing="0">
+  <thead>
+    <tr>
+      <th >No.</th>
+      <th >Name</th>
+      <th >Group</th>
+      <th >Show</th>
+    </tr>
+  </thead>
+  <tbody>
+    <% @oshis.each_with_index do |oshi, index| %>
+      <tr>
+        <td><%= index + 1%></td>
+        <td><%= oshi.name %></td>
+        <td><%= oshi.group&.name || "No Group" %></td>
+        <td><%= link_to "Here", oshi_path(oshi) %></td>
+      </tr>
+    <% end %>
+  </tbody>
+</table>
+</div>
+
+
+
+<style>
+body{
+  
+}
+
+h1{
+  text-align:center;
+  text-decoration:underline 5px;
+  text-decoration-color:rgb(192, 255, 248);
+  font-family: Georgia, serif;
+}
+
+table{
+  border-collapse: collapse;
+  width: 80%;
+  text-align:center;
+  margin:0 auto;
+}
+
+th{
+  border: 1px solid lightgrey;
+  background-color:rgb(204, 193, 255);
+  color:white;
+  height: 40px;     
+  font-weight: bold;
+  font-size:130%;
+  font-family: Georgia, serif;
+}
+td{
+   
+   border: 1px solid lightgrey;
+   font-family: serif;
+}
+tr:nth-child(even){
+   background-color:rgb(252, 233, 255);;
+}
+</style>
+
